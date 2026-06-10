@@ -38,10 +38,14 @@ app.get('/health', (_req, res) => res.json({ status: 'ok' }));
 
 app.use(errorHandler);
 
+// On Vercel the app runs as a serverless handler (see api/index.ts), so we
+// must not call listen() there — only bind a port for local development.
 const PORT = Number(process.env.PORT ?? 3001);
-app.listen(PORT, () => {
-  console.log(`Server listening on http://localhost:${PORT}`);
-  if (!isDemoMode) startScheduler();
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server listening on http://localhost:${PORT}`);
+    if (!isDemoMode) startScheduler();
+  });
+}
 
 export default app;
