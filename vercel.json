@@ -1,4 +1,5 @@
 {
+  "framework": null,
   "buildCommand": "npm run build -w @delroy/types && npm run build -w client",
   "outputDirectory": "client/dist",
   "rewrites": [
